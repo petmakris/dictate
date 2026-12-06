@@ -16,6 +16,7 @@ const partialEl = $('[data-partial]');
 const caretBars = $$('[data-caret] i');
 const mainBtn = $('[data-main]');
 const errorEl = $('[data-error]');
+const pageEl = $('[data-page]');
 const setup = $('[data-setup]');
 const form = $('[data-setup-form]');
 
@@ -49,7 +50,7 @@ function append(phrase) {
   text.appendChild(span);
   save();
   // New words land at the end: keep them in view unless you are editing.
-  if (document.activeElement !== text) window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  if (document.activeElement !== text) pageEl.scrollTo({ top: pageEl.scrollHeight, behavior: 'smooth' });
 }
 
 function setPartial(t) {

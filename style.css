@@ -8,7 +8,7 @@
   --focus: 0 0 0 3px rgba(74, 108, 247, .35);
 }
 *, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; min-height: 100%; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
 body { font-family: Inter, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
 button, input { font: inherit; }
 button { cursor: pointer; }
@@ -24,7 +24,10 @@ button:focus-visible, input:focus-visible { outline: none; box-shadow: var(--foc
 .bar__icon svg { width: 18px; height: 18px; }
 
 /* The sheet */
-.page { width: min(780px, 90vw); margin: 0 auto; padding: calc(64px + 9vh) 0 180px; }
+/* Only the sheet scrolls, inside its own box: the bar and the dock stay out of the scroll. When the
+   whole page scrolled, both shook a pixel up and down as words came on a 125% screen (lat, 6 December 2026). */
+.page { position: fixed; inset: 64px 0 0; overflow-y: auto; scrollbar-gutter: stable;
+  padding: 9vh max(5vw, calc((100% - 780px) / 2)) 180px; }
 .text { font-size: 34px; line-height: 1.5; font-weight: 400; letter-spacing: -.022em; overflow-wrap: anywhere; }
 .ed { outline: none; caret-color: var(--red); white-space: pre-wrap; }
 .ed:empty::before { content: attr(data-empty); color: var(--ink-faint); }
@@ -43,7 +46,7 @@ body:not(.is-live) .caret { opacity: 0; }
 .error[hidden] { display: none; }
 
 /* The dock */
-.dock { position: fixed; left: 50%; bottom: max(28px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 5;
+.dock { position: fixed; left: 0; right: 0; margin-inline: auto; width: max-content; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 5;
   display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 16px; background: var(--dock); color: #fff;
   box-shadow: 0 18px 50px rgba(20, 23, 31, .28); }
 .dock button { border: 0; background: transparent; color: #e7e9ee; padding: 10px 14px; border-radius: 10px; font-size: 14px; min-height: 40px; }
@@ -87,7 +90,7 @@ body.is-live .dock__live i { background: #ff4d57; animation: pulse 1.4s ease-in-
   .bar__hint, .dock__opt { display: none; }
   .text { font-size: 24px; }
   .caret { height: 24px; }
-  .page { padding-top: calc(64px + 4vh); }
+  .page { padding-top: 4vh; }
   .dock { gap: 0; padding: 4px; width: calc(100vw - 16px); justify-content: space-between; }
   .dock button { padding: 10px 8px; font-size: 13px; }
   .dock .dock__main { padding: 10px 12px; }
