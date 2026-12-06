@@ -39,7 +39,8 @@ button:focus-visible, input:focus-visible { outline: none; box-shadow: var(--foc
 .caret i { width: 3px; height: 4px; border-radius: 2px; background: var(--red); transition: height .08s; }
 body:not(.is-live) .caret { opacity: 0; }
 
-.error { margin: 28px 0 0; font-size: 15px; color: #b42318; }
+.error { margin: 28px 0 0; font-size: 15px; color: #b42318; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.error[hidden] { display: none; }
 
 /* The dock */
 .dock { position: fixed; left: 50%; bottom: max(28px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 5;

@@ -79,8 +79,16 @@ async function checkKey(k, reg) {
   }
 }
 
-function showError(msg) {
+/** Say what went wrong under the text. With `keyFix`, a button opens the key form;
+ *  the page never opens it by itself. */
+function showError(msg, keyFix = false) {
   errorEl.textContent = msg;
+  if (keyFix) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn'; b.textContent = 'Change the key';
+    b.addEventListener('click', openSettings);
+    errorEl.append(' ', b);
+  }
   errorEl.hidden = !msg;
 }
 
@@ -104,7 +112,7 @@ async function start() {
     // In a browser a refused key arrives as a closed connection, so ask Azure
     // about the key itself before saying what went wrong.
     const verdict = await checkKey(key(), region());
-    if (verdict === 'refused') { showError(REFUSED); openSettings(); }
+    if (verdict === 'refused') showError('Azure refused the key.', true);
     else if (verdict === 'unreachable') showError('Azure could not be reached. Check the connection, then press Start.');
     else showError('Azure stopped listening. Press Start to try again.');
   };
@@ -233,6 +241,7 @@ form.addEventListener('submit', async (e) => {
   }
   localStorage.setItem(STORE.key, k);
   localStorage.setItem(STORE.region, reg);
+  text.dataset.empty = 'Start speaking…';
   formError('');
   showError('');
   closeSettings();
@@ -269,29 +278,7 @@ paintLang();
 save();
 requestAnimationFrame(frame);
 
-// Opening the page means you are about to speak. A browser may hold sound back
-// until the page is touched once; then the first click anywhere starts it.
-function soundAllowed() {
-  const probe = new AudioContext();
-  const ok = probe.state === 'running';
-  probe.close();
-  return ok;
-}
-
-if (!SDK) {
-  showError('The speech library did not load. Check the connection and reload.');
-} else if (!key()) {
-  openSettings();
-} else if (soundAllowed()) {
-  start();
-} else {
-  // Said in the empty sheet too, because phones have no room for the hint.
-  $('[data-hint]').textContent = 'Click anywhere to start listening';
-  text.dataset.empty = 'Tap anywhere to start listening';
-  document.addEventListener('pointerdown', function first(e) {
-    document.removeEventListener('pointerdown', first);
-    $('[data-hint]').textContent = 'Click the text to change it, even while you speak';
-    text.dataset.empty = 'Start speaking…';
-    if (!listening && !e.target.closest('.dock, .setup, .bar__icon')) start();
-  });
-}
+// The page never starts on its own: nothing listens until Start is pressed,
+// and no form opens until a button is pressed.
+if (!SDK) showError('The speech library did not load. Check the connection and reload.');
+else if (!key()) text.dataset.empty = 'Press Start to connect Azure Speech, then speak.';

@@ -9,6 +9,7 @@ Served by GitHub Pages from `main` at https://petmakris.github.io/dictate/.
   Libraries come from jsDelivr, pinned to an exact version or commit.
 - **The key never enters the repo or the page.** It is pasted into the page once and
   kept in the browser's localStorage (`dictate.key`), sent to Azure only.
+- **The page never acts on its own** (6 December 2026). Nothing listens until Start is pressed, and no form or panel opens until a button is pressed. An error says what happened, with a button for the fix.
 - **Speech is Azure**, never the browser's own speech recognition.
 - **Nothing is sent anywhere but Azure.** No analytics, no server.
 - The look is the Sheet design on backdrop's `bd-snow`. House style applies: no native
