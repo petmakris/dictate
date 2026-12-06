@@ -133,16 +133,21 @@ function stopRecognizer() {
 async function stop() {
   const inFlight = partialEl.textContent;
   setLive(false);
+  document.title = 'Dictate · copying';
   await stopRecognizer();
   setPartial('');
   append(inFlight);
-  copy();
+  await copy();
+  document.title = 'Dictate';
 }
 
 function setLive(on) {
   listening = on;
   document.body.classList.toggle('is-live', on);
   mainBtn.textContent = on ? 'Stop and copy' : 'Start';
+  // The title says the state, so a desktop shortcut (lat's lat-dictate) can tell
+  // whether a press should start or stop.
+  document.title = on ? 'Dictate · listening' : 'Dictate';
   if (on) startedAt = Date.now(); else stopLevel();
 }
 
@@ -264,6 +269,12 @@ setup.addEventListener('keydown', (e) => { if (e.key === 'Escape' && key()) clos
 // ── Wiring ──────────────────────────────────────────────────────────────────
 
 mainBtn.addEventListener('click', () => (listening ? stop() : start()));
+// Ctrl+Enter (Cmd+Enter on a Mac) does what the main button does, from anywhere on the page.
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey) || !setup.hidden) return;
+  e.preventDefault();
+  if (listening) stop(); else start();
+});
 $('[data-copy]').addEventListener('click', copy);
 $('[data-clear]').addEventListener('click', () => { text.textContent = ''; save(); text.focus(); });
 $$('[data-lang]').forEach((b) => b.addEventListener('click', () => {

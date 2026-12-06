@@ -17,6 +17,10 @@ Click the text to change it at any time, even while you speak: new words keep
 arriving at the end. Pick **English** or **Greek** in the dock. The text stays in
 the browser until you press **Clear**.
 
+Ctrl+Enter (Cmd+Enter on a Mac) starts, and stops and copies, from anywhere on
+the page. The tab title ends in "· listening" while it listens, so a desktop
+shortcut can tell which a press will do.
+
 ## What it is made of
 
 - Plain HTML, CSS and JavaScript, with no build step. GitHub Pages serves the
