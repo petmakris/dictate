@@ -14,7 +14,7 @@ Served by GitHub Pages from `main` at https://petmakris.github.io/dictate/.
 - **Nothing is sent anywhere but Azure.** No analytics, no server.
 - The look is the Sheet design on backdrop's `bd-snow`. House style applies: no native
   drop-down menus, toggle buttons for two to four choices.
-- Work on `main` and push; the push is the deploy.
+- Work on `main` and push; the push is the deploy. GitHub Pages lets browsers keep files for 10 minutes, so every change to `style.css` or `app.js` raises the `?v=` number on its link in `index.html`.
 
 ## Checking a change
 
